@@ -1,0 +1,409 @@
+
+/* ==============================
+   ОСНОВНЫЕ НАСТРОЙКИ
+============================== */
+
+:root {
+    --bg: #F5F3ED;
+    --text-main: #202A42;
+    --primary: #315CFF;
+    --surface: #FFFFFF;
+    --text-muted: #596273;
+    --accent: #FF765E;
+    --border: #E3E5EB;
+    --card-shadow: 0 12px 35px rgba(32, 42, 66, 0.08);
+}
+
+body.dark-theme {
+    --bg: #171D2B;
+    --text-main: #F1F4FC;
+    --primary: #6688FF;
+    --surface: #222B3D;
+    --text-muted: #AAB4C8;
+    --accent: #FF907C;
+    --border: #354057;
+    --card-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ==============================
+   ОБЩИЕ СТИЛИ
+============================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text-main);
+    font-family: Arial, sans-serif;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+
+/* ==============================
+   ШАПКА САЙТА
+============================== */
+
+.site-header {
+    width: 100%;
+    padding: 28px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo span {
+    display: block;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo p {
+    margin: 7px 0 0;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.about-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 15px;
+    min-height: 42px;
+
+    background: var(--surface);
+    color: var(--text-main);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.about-link:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* ==============================
+   МУЗЫКАЛЬНЫЙ ПРОИГРЫВАТЕЛЬ
+============================== */
+
+.music-control {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.music-toggle {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: var(--text-main);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.music-toggle:hover {
+    color: var(--primary);
+    background: var(--surface);
+    border-color: var(--border);
+}
+
+.volume-panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-8px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: 0.25s ease;
+    z-index: 100;
+}
+
+.volume-panel.volume-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+#volumeSlider {
+    writing-mode: vertical-lr;
+    direction: rtl;
+    width: 24px;
+    height: 100px;
+    cursor: pointer;
+    accent-color: var(--primary);
+}
+
+#volumeValue {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+
+/* ==============================
+   ПЕРЕКЛЮЧАТЕЛЬ ТЕМЫ
+============================== */
+
+.theme-toggle {
+    padding: 10px 15px;
+    background: var(--surface);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.theme-toggle:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+
+/* ==============================
+   ОСНОВНАЯ ЧАСТЬ
+============================== */
+
+.main-content {
+    width: 86%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 65px 0;
+}
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    margin: 0 0 10px;
+    font-size: 28px;
+}
+
+.section-heading p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 15px;
+}
+
+
+/* ==============================
+   КАРТОЧКА ОБЪЯТИЯ
+============================== */
+
+.game-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 380px;
+    padding: 55px;
+    overflow: hidden;
+    border-radius: 18px;
+    background:
+        radial-gradient(ellipse at 80% 30%, rgba(245, 76, 71, 0.3), transparent 40%),
+        linear-gradient(120deg, #22293a, #34303A 55%, #a05828);
+    color: #FFFFFF;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 45px rgba(32, 42, 66, 0.18);
+}
+
+.game-card-content {
+    max-width: 540px;
+}
+
+.game-label {
+    color: #FFAA91;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.game-card h2 {
+    margin: 20px 0;
+    font-size: clamp(36px, 6vw, 64px);
+    letter-spacing: 5px;
+}
+
+.game-card p {
+    max-width: 450px;
+    color: #D5D5DC;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Нижняя часть сайта */
+
+.site-footer {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 25px 0 55px;
+}
+
+/* Кнопка «Наверх» */
+
+.back-to-top {
+    display: inline-block;
+    padding: 12px 30px;
+
+    background: var(--surface);
+    color: var(--text-main);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    text-decoration: none;
+    font-weight: 600;
+
+    transition: background 0.25s ease,
+                color 0.25s ease,
+                transform 0.25s ease;
+}
+
+.back-to-top:hover {
+    background: var(--primary);
+    color: #FFFFFF;
+    transform: translateY(-3px);
+}
+
+/* Авторская подпись */
+
+.site-footer p {
+    position: absolute;
+    left: 0;
+    bottom: 10px;
+
+    margin: 0;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* ==============================
+   МОБИЛЬНАЯ ВЕРСИЯ
+============================== */
+
+@media (max-width: 750px) {
+
+    .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px 6%;
+    }
+
+    .header-actions {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .main-content {
+        width: 90%;
+        padding: 40px 0;
+    }
+
+    .game-card {
+        min-height: 320px;
+        padding: 30px;
+    }
+
+    .about-section {
+        margin-top: 60px;
+        padding: 28px;
+    }
+
+    .site-footer {
+        padding: 22px 6%;
+    }
+}
+
+/* Блок «Об авторе» */
+
+.about-section {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 40px 0;
+    text-align: left;
+}
+
+.about-text {
+    max-width: 850px;
+    margin: 0;
+}
+
+.about-text h2 {
+    text-align: left;
+}
+/* Подсказка при наведении на карточку */
+
+.game-hover-hint {
+    position: absolute;
+    top: 30px;
+    right: 35px;
+
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 600;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.game-card:hover .game-hover-hint {
+    opacity: 1;
+    visibility: visible;
+}
