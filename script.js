@@ -34,12 +34,20 @@ const backgroundMusic = document.getElementById("backgroundMusic");
 const volumeSlider = document.getElementById("volumeSlider");
 const volumeValue = document.getElementById("volumeValue");
 
+const musicControl = document.querySelector(".music-control");
+const volumePanel = document.querySelector(".volume-panel");
+
 let targetVolume = 0.10;
 let fadeInterval = null;
+let volumePanelTimer = null;
+let userHasInteracted = false;
 
 backgroundMusic.volume = 0;
 volumeSlider.value = 10;
+volumeValue.textContent = "10%";
 
+
+// Обновление значка музыки
 
 function updateMusicIcon() {
     musicToggle.textContent = backgroundMusic.paused ? "🔇" : "🔊";
@@ -64,7 +72,6 @@ function fadeVolume(target, callback) {
             clearInterval(fadeInterval);
 
             if (callback) callback();
-
             return;
         }
 
@@ -74,40 +81,72 @@ function fadeVolume(target, callback) {
 }
 
 
-// Включение и выключение музыки
+// Запуск музыки
 
-musicToggle.addEventListener("click", function () {
+function startMusic() {
+    if (!backgroundMusic.paused) return;
+
+    backgroundMusic.volume = 0;
+
+    backgroundMusic.play()
+        .then(() => {
+            updateMusicIcon();
+            fadeVolume(targetVolume);
+        })
+        .catch(error => {
+            console.log("Браузер заблокировал запуск музыки:", error);
+            updateMusicIcon();
+        });
+}
+
+
+// Автоматическая попытка запуска
+
+window.addEventListener("load", () => {
+    startMusic();
+});
+
+
+// Запуск после первого взаимодействия с сайтом
+
+function firstInteraction(event) {
+    if (userHasInteracted) return;
+
+    userHasInteracted = true;
+
+    // Если нажали на кнопку музыки,
+    // не запускаем музыку повторно через этот обработчик
+
 
     if (backgroundMusic.paused) {
+        startMusic();
+    }
 
-        backgroundMusic.volume = 0;
+document.addEventListener("pointerdown", firstInteraction, true);
+document.removeEventListener("keydown", firstInteraction);
+}
 
-        backgroundMusic.play()
-            .then(() => {
-                updateMusicIcon();
-                fadeVolume(targetVolume);
-            })
-            .catch(error => {
-                console.error("Ошибка воспроизведения:", error);
-            });
+// Кнопка включения и выключения музыки
 
+musicToggle.addEventListener("click", () => {
+
+    if (backgroundMusic.paused) {
+        startMusic();
     } else {
-
         fadeVolume(0, () => {
             backgroundMusic.pause();
             updateMusicIcon();
         });
-
     }
+
 });
 
 
 // Регулировка громкости
 
-volumeSlider.addEventListener("input", function () {
+volumeSlider.addEventListener("input", () => {
 
     targetVolume = volumeSlider.value / 100;
-
     volumeValue.textContent = volumeSlider.value + "%";
 
     if (!backgroundMusic.paused) {
@@ -117,32 +156,9 @@ volumeSlider.addEventListener("input", function () {
 });
 
 
-// Попытка автоматического запуска музыки
-
-backgroundMusic.volume = 0;
-
-backgroundMusic.play()
-    .then(() => {
-        updateMusicIcon();
-        fadeVolume(targetVolume);
-    })
-    .catch(() => {
-        updateMusicIcon();
-    });
-
-
-// ==============================
-// ПАНЕЛЬ ГРОМКОСТИ
-// ==============================
-
-const musicControl = document.querySelector(".music-control");
-const volumePanel = document.querySelector(".volume-panel");
-
-let volumePanelTimer;
-
+// Панель громкости
 
 function showVolumePanel() {
-
     clearTimeout(volumePanelTimer);
 
     volumePanel.classList.add("volume-visible");
@@ -150,18 +166,13 @@ function showVolumePanel() {
     volumePanelTimer = setTimeout(() => {
         volumePanel.classList.remove("volume-visible");
     }, 1250);
-
 }
 
-
-// Наведение мыши
-
 musicControl.addEventListener("mouseenter", showVolumePanel);
-
-// Нажатие на значок музыки
-
 musicToggle.addEventListener("click", showVolumePanel);
-
-// Изменение громкости
-
 volumeSlider.addEventListener("input", showVolumePanel);
+
+
+// Начальное состояние значка
+
+updateMusicIcon();

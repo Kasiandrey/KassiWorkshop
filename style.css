@@ -72,7 +72,7 @@ button {
 
 .logo span {
     display: block;
-    font-size: 25px;
+    font-size: 40px;
     font-weight: 800;
     letter-spacing: 1px;
 }
@@ -213,6 +213,7 @@ button {
     max-width: 1400px;
     margin: 0 auto;
     padding: 65px 0;
+    
 }
 
 .section-heading {
@@ -406,4 +407,17 @@ button {
 .game-card:hover .game-hover-hint {
     opacity: 1;
     visibility: visible;
+}
+
+/* ==============================
+   ЦВЕТ КАРТОЧКИ ЭРОСА
+============================== */
+
+.game-card.eros {
+    background: linear-gradient(
+        120deg,
+        #094b0b,
+        #31ad65 55%,
+        #0f9196
+    );
 }
